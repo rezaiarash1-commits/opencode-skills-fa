@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای ساده اسکیل‌های رایگان OpenCode</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+  body {
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+    background: #f4f6fb; color: #1e2333; line-height: 2; font-size: 15.5px;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  h1, h2 { font-weight: 800; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+
+  .hero {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #db2777);
+    color: #fff; border-radius: 24px; padding: 40px 28px; margin-bottom: 28px;
+  }
+  .hero h1 { font-size: 30px; margin-bottom: 6px; }
+  .hero .sub { opacity: .92; font-size: 15px; margin-bottom: 20px; }
+  .hero p.box {
+    background: rgba(255,255,255,.14); border-radius: 14px;
+    padding: 14px 18px; margin: 10px 0; font-size: 16px;
+  }
+  .hero b { color: #ffe58a; }
+
+  .legend {
+    background: #fff; border: 2px dashed #c7d2fe; border-radius: 16px;
+    padding: 14px 18px; margin-bottom: 26px; font-size: 15px;
+  }
+
+  h2.cat {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 22px; margin: 34px 0 4px; color: #312e81;
+  }
+  h2.cat .ico { font-size: 28px; }
+  h2.cat small { font-size: 13px; color: #888; font-weight: normal; }
+  .catnote { background: #eef2ff; border-radius: 12px; padding: 8px 16px; font-size: 15px; margin-bottom: 6px; }
+  .foryou { font-size: 14px; color: #92400e; background: #fef3c7; border-radius: 12px; padding: 6px 16px; margin-bottom: 14px; }
+
+  .sk {
+    background: #fff; border: 1px solid #e5e9f2; border-radius: 12px;
+    padding: 9px 14px; margin: 7px 0; display: flex; gap: 12px; align-items: baseline;
+  }
+  .sk code {
+    direction: ltr; font-family: Consolas, monospace; font-size: 13.5px;
+    background: #f1f5f9; color: #4338ca; border-radius: 8px; padding: 2px 10px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .sk span { font-size: 15px; }
+  .sk.hot { border: 2px solid #fbbf24; background: #fffbeb; }
+
+  section.official .sk { background: #f0fdf4; border-color: #bbf7d0; }
+  section.official h2.cat { color: #166534; }
+  section.official .catnote { background: #dcfce7; }
+
+  footer {
+    margin-top: 40px; padding: 20px; background: #e2e8f0; border-radius: 16px;
+    font-size: 14px; color: #334155;
+  }
+  footer code { direction: ltr; font-family: Consolas, monospace; background: #fff; padding: 1px 8px; border-radius: 6px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 10px; }
+    .hero { padding: 22px 16px; border-radius: 18px; }
+    .hero h1 { font-size: 21px; }
+    .hero .sub { font-size: 13px; }
+    .hero p.box { font-size: 14px; padding: 10px 14px; }
+    .legend { font-size: 13.5px; }
+    .sk { flex-direction: column; gap: 3px; padding: 9px 12px; }
+    .sk code { white-space: normal; align-self: flex-start; }
+    .sk span { font-size: 14px; }
+    h2.cat { font-size: 18px; flex-wrap: wrap; }
+    h2.cat .ico { font-size: 22px; }
+    .catnote, .foryou { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1>🧰 کتابخانه اسکیل‌های رایگان OpenCode</h1>
+  <div class="sub">۵۰۸ اسکیل رایگان — هر کدام در یک خط، با زبان خیلی ساده — دسامبر ۲۰۲۶</div>
+
+  <p class="box">🤖 <b>اسکیل چیست؟</b> فکر کن ربات دستیار تو است. اسکیل مثل یک <b>برگهٔ دستور پخت</b> است که به ربات می‌دهی. مثلاً یک برگه نوشته: «وقتی خواستی برای سایت متن بنویسی، این‌طوری بنویس». ربات هر وقت آن کار لازم شد، برگه را باز می‌کند و همان‌طوری انجام می‌دهد.</p>
+
+  <p class="box">🎁 <b>چرا این‌ها خوب‌اند؟</b> همهٔ این‌ها <b>مجانی‌اند</b>. یعنی کسانی که بلد بودند، تجربه‌شان را نوشته‌اند و به همه داده‌اند. تو با نصب هر کدام، رباتت را همان‌قدر زبر می‌کنی که یک متخصص آن کار.</p>
+
+  <p class="box">📥 <b>نصبش چقدر سخت است؟</b> سه قدم: ۱) پوشه‌ای می‌سازی به اسم <b>.opencode/skills</b> ۲) اسکیل را داخلش می‌گذاری ۳) تمام! از دفعهٔ بعد خودِ ربات پیدایش می‌کند. یا فقط بگو «اسکیل فلان را نصب کن» تا من برایت نصب کنم.</p>
+
+  <p class="box">👉 <b>قانون طلایی:</b> لازم نیست همه را نصب کنی! هر کدام اسمش را در فهرست ربات می‌نویسد (کم‌هزینه است)، ولی حدود <b>۲۰ تا ۳۰ تا</b> که به کار تو بخورد کافی است.</p>
+</div>
+
+<div class="legend">
+  ⭐ = <b>برای کارِ تو</b> (محتوا + مارکتینگ + طراحی سایت + مسیر هوش مصنوعی) بیشتر توصیه می‌شود.
+  بقیه هم مفیدند، ولی شاید الان لازمشان نداشته باشی. هر بخش بالایش نوشته «برای تو» تا سریع پیدایش کنی.
+</div>
+
+<!-- ================= اسکیل‌های رسمی ================= -->
+<section class="official">
+<h2 class="cat"><span class="ico">🏆</span> اسکیل‌های رسمی Anthropic <small>(۱۲ تا — از خود شرکت سازندهٔ Claude، آپاچی ۲.۰)</small></h2>
+<p class="catnote">این‌ها را شرکت Anthropic خودش ساخته. مخصوصاً چهار تای اول که کار با فایل‌های آفیس را عالی می‌کنند.</p>
+<p class="foryou">⭐ برای تو: اگر برای مشتری فایل تحویل می‌دهی، چهار تای اول طلا هستند.</p>
+
+<div class="sk hot"><code>docx</code><span>⭐ فایل ورد می‌سازد و ویرایش می‌کند — مثل یک منشی که سند مرتب تحویل می‌دهد</span></div>
+<div class="sk hot"><code>pdf</code><span>⭐ فایل PDF را باز می‌کند، از داخلش جدول و فرم درمی‌آورد، دو تا می‌چسباند یا می‌بُرد</span></div>
+<div class="sk hot"><code>xlsx</code><span>⭐ اکسل می‌سازد با فرمول و نمودار — مثل یک حسابدار کوچک</span></div>
+<div class="sk hot"><code>pptx</code><span>⭐ پاورپوینت ارائه می‌سازد — اسلایدهای مرتب برای جلسه با مشتری</span></div>
+<div class="sk"><code>skill-creator</code><span>خودش برایت اسکیل جدید می‌سازد — یعنی ربات، برگهٔ دستور پخت جدید می‌نویسد!</span></div>
+<div class="sk"><code>mcp-builder</code><span>پل ارتباطی بین ربات و برنامه‌های دیگر می‌سازد (برای مسیر مهندسی AI عالی است)</span></div>
+<div class="sk"><code>webapp-testing</code><span>سایتت را مثل یک بازدیدکننده واقعی تست می‌کند و می‌گوید کجا خراب است</span></div>
+<div class="sk"><code>brand-guidelines</code><span>رنگ و فونت و لحن برندت را یاد ربات می‌دهد تا همه چیز هم‌شکل برندت شود</span></div>
+<div class="sk"><code>canvas-design</code><span>پوستر و تصویر گرافیکی طراحی می‌کند</span></div>
+<div class="sk"><code>internal-comms</code><span>گزارش وضعیت و خبرنامهٔ اداری می‌نویسد</span></div>
+<div class="sk"><code>algorithmic-art</code><span>نقش‌های هنری و جنراتیو با کد می‌کشد</span></div>
+<div class="sk"><code>slack-gif-creator</code><span>گیف متحرک برای اسلک می‌سازد</span></div>
+</section>
+
+<!-- ================= Recommended ================= -->
+<h2 class="cat"><span class="ico">🌟</span> سه‌تای پیشنهادی برای شروع <small>(۳ تا)</small></h2>
+<p class="catnote">اگر گیج شدی و نمی‌دانی از کجا شروع کنی، همین سه تا را نصب کن.</p>
+
+<div class="sk hot"><code>git-commits</code><span>⭐ اسم‌های تمیز و مرتب برای ذخیره‌های کد می‌گذارد — مثل برچسب‌گذاری دفاتر مدرسه</span></div>
+<div class="sk hot"><code>deep-research</code><span>⭐ مثل یک پژوهشگر، قدم‌به‌قدم دربارهٔ هر چیزی تحقیق می‌کند و از تو اجازه می‌گیرد</span></div>
+<div class="sk"><code>astro-dev</code><span>با فریم‌ورک Astro (ابزار ساخت سایت سریع) درست کار می‌کند</span></div>
+
+<!-- ================= AI & ML ================= -->
+<h2 class="cat"><span class="ico">🤖</span> هوش مصنوعی و یادگیری ماشین <small>(۴۵ تا)</small></h2>
+<p class="catnote">این بخش مخصوص مسیر مهندسی هوش مصنوعی توست: یاد می‌گیری چطور با مدل‌های AI برنامه بسازی.</p>
+<p class="foryou">⭐ برای تو: ۶ تا اول را بگیر — از پرامپت شروع کن، بعد API، بعد ساخت ربات.</p>
+
+<div class="sk hot"><code>llm-prompting</code><span>⭐ یاد می‌دهد چطور با هوش مصنوعی حرف بزنی تا بهترین جواب را بگیری — مثل یادگیری صحبت با یک استاد</span></div>
+<div class="sk hot"><code>openai-api</code><span>⭐ برنامه‌ات را به مغز GPT وصل می‌کند — قدم اول مسیر مهندسی AI</span></div>
+<div class="sk hot"><code>rag-patterns</code><span>⭐ رباتی می‌سازد که از «اسناد خودت» جواب می‌دهد — مثل کتابخانه‌ای که فقط کتاب‌های تو را می‌خواند</span></div>
+<div class="sk hot"><code>vector-search</code><span>⭐ جستجوی هوشمند بین اسناد و متن‌ها — موتور RAG با این کار می‌کند</span></div>
+<div class="sk hot"><code>mcp-development</code><span>⭐ ابزار جدید برای ربات می‌سازد — مثل دادن چاقو و قاشق به آشپز</span></div>
+<div class="sk hot"><code>ai-agent-patterns</code><span>⭐ نقشهٔ ساخت ربات‌هایی که خودشان کار انجام می‌دهند</span></div>
+<div class="sk"><code>agent-memory</code><span>رباتت حافظه پیدا می‌کند و چیزهایی که گفته‌ای را یادش می‌ماند</span></div>
+<div class="sk"><code>agent-tool-design</code><span>ابزارهایی می‌سازد که ربات راحت‌تر از آن‌ها استفاده کند</span></div>
+<div class="sk"><code>claude-api</code><span>برنامه‌ات را به مغز Claude وصل می‌کند</span></div>
+<div class="sk"><code>dspy</code><span>پرامپت‌ها را مثل ریاضی بهینه می‌کند (روش پیشرفته)</span></div>
+<div class="sk"><code>gemini-api</code><span>برنامه‌ات را به مغز Gemini گوگل وصل می‌کند</span></div>
+<div class="sk"><code>gemini-live</code><span>گفتگوی زندهٔ صوتی و تصویری با Gemini</span></div>
+<div class="sk"><code>hf-gradio</code><span>برای مدل AI ات در چند دقیقه صفحهٔ نمایش می‌سازد تا بقیه امتحانش کنند</span></div>
+<div class="sk"><code>hf-datasets</code><span>با مخزن عظیم داده‌های آموزشی Hugging Face کار می‌کند</span></div>
+<div class="sk"><code>hf-experiments</code><span>تمرین‌های آموزش مدل را دفترچه می‌کند که گم نشوند</span></div>
+<div class="sk"><code>hf-evaluation</code><span>نمره می‌دهد ببین مدل AI چقدر درست جواب می‌دهد</span></div>
+<div class="sk"><code>hf-training</code><span>مدل AI را با داده‌های خودت آموزش می‌دهد (فاین‌تیون)</span></div>
+<div class="sk"><code>hf-paper-publishing</code><span>کارهایت را به‌شکل مقاله و مدل منتشر می‌کند</span></div>
+<div class="sk"><code>hf-vision-training</code><span>مدلی آموزش می‌دهد که عکس‌ها را بفهمد</span></div>
+<div class="sk"><code>hf-cli</code><span>با Hugging Face از خط فرمان کار می‌کند</span></div>
+<div class="sk"><code>langchain</code><span>جعبه‌ابزار معروف ساخت برنامه‌های AI</span></div>
+<div class="sk"><code>langgraph</code><span>ربات‌ها را مثل نقشهٔ مترو به هم وصل می‌کند</span></div>
+<div class="sk"><code>llamaindex</code><span>اسنادت را ایندکس می‌کند تا ربات درشان جستجو کند</span></div>
+<div class="sk"><code>llm-cost-control</code><span>یاد می‌دهد هزینهٔ AI را کم کنی — بلیت را هوشمندانه بخری</span></div>
+<div class="sk"><code>llm-evals</code><span>امتحان منظم برای مدل‌ها می‌سازد ببینی چقدر باهوش‌اند</span></div>
+<div class="sk"><code>llm-observability</code><span>زیر ذره‌بین می‌گذارد ربات چی کار می‌کند</span></div>
+<div class="sk"><code>local-llms</code><span>مدل AI را روی کامپیوتر خودت اجرا می‌کند — بدون اینترنت، مجانی</span></div>
+<div class="sk"><code>mlflow</code><span>دفتر آزمایش‌های علمی برای پروژه‌های AI</span></div>
+<div class="sk"><code>onnx-runtime</code><span>مدل‌ها را سریع‌تر و سبک‌تر اجرا می‌کند</span></div>
+<div class="sk"><code>openai-agents-sdk</code><span>با جعبه‌ابزار رسمی OpenAI ربات می‌سازد</span></div>
+<div class="sk"><code>opencv</code><span>به برنامه یاد می‌دهد عکس‌ها را ببیند و بفهمد</span></div>
+<div class="sk"><code>openrouter</code><span>با یک کلید به ده‌ها مدل AI دسترسی می‌گیری — مثل اشتراک فیلم که همه سینماها را دارد</span></div>
+<div class="sk"><code>pytorch</code><span>محبوب‌ترین ابزار ساختن مدل‌های AI از صفر</span></div>
+<div class="sk"><code>recommendation-systems</code><span>مثل نتفلیکس، برای هر کس چیز موردعلاقه‌اش را پیشنهاد می‌دهد</span></div>
+<div class="sk"><code>replicate-api</code><span>مدل‌های آماده را اجاره می‌کنی و استفاده می‌کنی</span></div>
+<div class="sk"><code>scikit-learn</code><span>یادگیری ماشین کلاسیک — ساده و مناسب شروع</span></div>
+<div class="sk"><code>spacy-nlp</code><span>به برنامه یاد می‌دهد زبان انسان را بفهمد</span></div>
+<div class="sk"><code>speech-to-text</code><span>صدا را به نوشته تبدیل می‌کند — مثل منشی ضبط صدا</span></div>
+<div class="sk"><code>structured-outputs</code><span>جواب AI را به‌شکل جدول مرتب (JSON) می‌گیرد نه متن شلوغ</span></div>
+<div class="sk"><code>text-to-speech</code><span>نوشته را به صدای طبیعی تبدیل می‌کند — مثل گویندهٔ رادیو</span></div>
+<div class="sk"><code>time-series-forecasting</code><span>از روی گذشته، آینده را حدس می‌زند — مثل پیش‌بینی هوا</span></div>
+<div class="sk"><code>transformers-js</code><span>مدل AI را داخل مرورگر اجرا می‌کند، بدون سرور</span></div>
+<div class="sk"><code>venice-api</code><span>با سرویس Venice کار می‌کند</span></div>
+<div class="sk"><code>vercel-ai-sdk</code><span>اپ هوش مصنوعی وب سریع می‌سازد</span></div>
+<div class="sk"><code>vertex-ai</code><span>با پلتفرم AI گوگل کار می‌کند</span></div>
+<div class="sk"><code>vllm</code><span>مدل‌ها را خیلی سریع به چند نفر سرو می‌دهد</span></div>
+<div class="sk"><code>xgboost</code><span>برای پیش‌بینی با جدول‌های اعداد، مدلی قوی و پرکاربرد</span></div>
+
+<!-- ================= Workflow ================= -->
+<h2 class="cat"><span class="ico">🧭</span> روش کار و نظم <small>(۲۰ تا)</small></h2>
+<p class="catnote">این‌ها به ربات یاد می‌دهند منظم و با برنامه کار کند، نه اینکه ول‌وتو بپرد.</p>
+<p class="foryou">⭐ برای تو: systematic-debugging و tdd-workflow برای مسیر برنامه‌نویسی، deep-research برای هر کاری.</p>
+
+<div class="sk"><code>codebase-onboarding</code><span>وقتی وارد کد جدیدی می‌شوی، اول آن را مثل معلم راهنما معرفی می‌کند</span></div>
+<div class="sk"><code>contextual-commits</code><span>در ذخیره‌های کد می‌نویسد «چرا» این کار را کردی، نه فقط «چه» کردی</span></div>
+<div class="sk"><code>dependency-upgrades</code><span>قطعات برنامه را بدون خرابکاری عوض می‌کند</span></div>
+<div class="sk"><code>discovery-process</code><span>قبل از ساختن، اول خوب سؤال می‌پرسد که دقیقاً چه می‌خواهی</span></div>
+<div class="sk"><code>dotfiles</code><span>تنظیمات شخصی کامپیوترت را مرتب و قابل حمل نگه می‌دارد</span></div>
+<div class="sk"><code>epic-planning</code><span>کارهای بزرگ را به تکه‌های کوچک قابل انجام می‌بُرد</span></div>
+<div class="sk"><code>git-workflow</code><span>یاد می‌دهد روی کد مثل یک تیم حرفه‌ای کار کنی</span></div>
+<div class="sk"><code>github-workflows</code><span>روش درست کار با گیت‌هاب: بازبینی، برنچ، PR</span></div>
+<div class="sk"><code>incident-response</code><span>وقتی سایتت ناگهان خراب شد، سرد و منظم درستش می‌کند</span></div>
+<div class="sk"><code>internal-comms</code><span>گزارش و خبرنامهٔ داخل تیم می‌نویسد</span></div>
+<div class="sk"><code>release-management</code><span>انتشار نسخهٔ جدید را مثل یک مراسم منظم پیش می‌بَرد</span></div>
+<div class="sk"><code>retrospectives</code><span>بعد از هر کار، مرور می‌کند چه خوب شد و چه بد</span></div>
+<div class="sk"><code>semantic-versioning</code><span>به نسخه‌ها شمارهٔ معنی‌دار می‌دهد: این تغییر کوچک است یا بزرگ؟</span></div>
+<div class="sk"><code>skill-optimizer</code><span>اسکیل‌هایت را مرتب و بهتر می‌کند</span></div>
+<div class="sk"><code>spec-driven-development</code><span>اول دقیق می‌نویسد چه می‌سازیم، بعد می‌سازد — مثل نقشهٔ معمار</span></div>
+<div class="sk"><code>sprint-planning</code><span>برنامهٔ هفتگی کار را می‌چیند</span></div>
+<div class="sk hot"><code>systematic-debugging</code><span>⭐ وقتی کد خراب شد، مثل کارآگاه قدم‌به‌قدم ریشهٔ مشکل را پیدا می‌کند — نه حدس زدن کورکورانه</span></div>
+<div class="sk"><code>technical-debt</code><span>قرض‌های فنی (کارهای نیمه‌تمام و بی‌نظم کد) را پیدا و مدیریت می‌کند</span></div>
+<div class="sk"><code>tdd-workflow</code><span>اول تست می‌نویسد بعد کد — مثل این که اول سؤال امتحان را ببینی بعد درس بخوانی</span></div>
+<div class="sk"><code>ticket-execution</code><span>لیست کارها را یکی‌یکی و مرتب انجام می‌دهد</span></div>
+
+<!-- ================= Writing ================= -->
+<h2 class="cat"><span class="ico">✍️</span> نوشتن و تولید محتوا <small>(۲۱ تا)</small></h2>
+<p class="catnote">این بخش شغل اول توست! ربات را به یک نویسندهٔ حرفه‌ای تبدیل می‌کند: پست بلاگ، خبرنامه، کپشن، متن تبلیغ.</p>
+<p class="foryou">⭐ برای تو: ۵ تای ستاره‌دار را حتماً بگیر — برای شغل تولید محتوایت هر روز لازمشان داری.</p>
+
+<div class="sk hot"><code>content-strategy</code><span>⭐ نقشهٔ کل محتوا می‌چیند: چه چیزی، کِی، برای کی — مثل برنامهٔ غذایی هفته</span></div>
+<div class="sk hot"><code>seo-copywriting</code><span>⭐ متنی می‌نویسد که هم آدم‌ها دوستش دارند هم گوگل بالا نشانش دهد</span></div>
+<div class="sk hot"><code>developer-blog-posts</code><span>⭐ پست‌های فنی و بلاگ می‌نویسد که خواندنش خسته‌کننده نباشد</span></div>
+<div class="sk hot"><code>newsletter-writing</code><span>⭐ خبرنامه و ایمیل مارکتینگ می‌نویسد که پاک نکنندش</span></div>
+<div class="sk hot"><code>social-media-posts</code><span>⭐ کپشن و پست اینستاگرام/لینکدین/توییتر می‌سازد</span></div>
+<div class="sk"><code>case-studies</code><span>داستان موفقیت مشتری را قشنگ تعریف می‌کند — «فلان کسب‌وکار چطور رشد کرد»</span></div>
+<div class="sk"><code>changelog-writing</code><span>لیست «چه چیزهای جدید اضافه شد» را خوانا می‌نویسد</span></div>
+<div class="sk"><code>conference-talks</code><span>برای سخنرانی کنفرانس آماده می‌کند</span></div>
+<div class="sk"><code>docs-for-ai</code><span>مستنداتی می‌نویسد که ربات‌های AI راحت بفهمند</span></div>
+<div class="sk"><code>email-writing</code><span>ایمیل رسمی و حرفه‌ای می‌نویسد — به مشتری و همکار</span></div>
+<div class="sk"><code>keyword-research</code><span>⭐ پیدا می‌کند مردم در گوگل دقیقاً چه چیزی سرچ می‌کنند — مثل شنودِ محبوب‌ترین سؤال‌ها</span></div>
+<div class="sk"><code>localization-writing</code><span>متن را برای زبان و فرهنگ‌های مختلف آماده می‌کند</span></div>
+<div class="sk"><code>marketing-copy</code><span>⭐ متن تبلیغ می‌نویسد که آدم‌ها را مجاب بخرد</span></div>
+<div class="sk"><code>postmortems</code><span>بعد از خرابی، گزارش صادقانه می‌نویسد: چه شد و چطور جلوگیری کنیم</span></div>
+<div class="sk"><code>prd-writing</code><span>سند «چه محصولی می‌خواهیم بسازیم» را دقیق می‌نویسد</span></div>
+<div class="sk"><code>release-announcements</code><span>اعلان «نسخهٔ جدید آماده است» را جذاب می‌نویسد</span></div>
+<div class="sk"><code>rfc-process</code><span>پیشنهادهای فنی را مستند و قابل بحث می‌کند</span></div>
+<div class="sk"><code>seo-optimization</code><span>⭐ سایتت را برای گوگل مرتب می‌کند تا بالاتر دیده شوی</span></div>
+<div class="sk"><code>social-media-posts</code><span>پست شبکه‌های اجتماعی می‌سازد</span></div>
+<div class="sk"><code>style-guide</code><span>یک دفترچهٔ قانون می‌سازد که همهٔ متن‌هایت یک‌دست باشند</span></div>
+<div class="sk"><code>technical-writing</code><span>متن فنی ساده و روشن می‌نویسد — دستورالعمل‌هایی که کسی گم نشود</span></div>
+<div class="sk"><code>ux-microcopy</code><span>جملات کوچک داخل سایت را می‌نویسد: «ثبت شد ✓» یا «ایمیل را درست بنویس»</span></div>
+
+<!-- ================= Design ================= -->
+<h2 class="cat"><span class="ico">🎨</span> طراحی و ظاهر سایت <small>(۲۴ تا)</small></h2>
+<p class="catnote">برای شغل طراحی سایتت: ربات را به یک طراح خوش‌سلیقه تبدیل می‌کند.</p>
+<p class="foryou">⭐ برای تو: tailwind-css و shadcn-ui و landing-page-design را اول بگیر.</p>
+
+<div class="sk hot"><code>tailwind-css</code><span>⭐ محبوب‌ترین ابزار قشنگ‌کردن سایت — سریع و مرتب</span></div>
+<div class="sk hot"><code>shadcn-ui</code><span>⭐ قطعات آمادهٔ خوشگل سایت (دکمه، فرم، جدول) که همه دوستشان دارند</span></div>
+<div class="sk hot"><code>landing-page-design</code><span>⭐ صفحهٔ فرود می‌سازد که بازدیدکننده را مشتری کند</span></div>
+<div class="sk hot"><code>frontend-design</code><span>⭐ اصول ظاهر زیبای سایت: فاصله، رنگ، هماهنگی</span></div>
+<div class="sk"><code>accessibility</code><span>سایتی می‌سازد که حتی نابینایان (با نرم‌افزار مخصوص) بتوانند استفاده کنند</span></div>
+<div class="sk"><code>algorithmic-art</code><span>هنرهای دیجیتالی با کد می‌کشد</span></div>
+<div class="sk"><code>brand-system</code><span>هویت برند (رنگ، فونت، حال‌وهوا) را یک‌بار برای همیشه تعریف می‌کند</span></div>
+<div class="sk"><code>canvas-design</code><span>طراحی گرافیکی با کد روی بوم</span></div>
+<div class="sk"><code>color-systems</code><span>رنگ‌ها را قشنگ و هماهنگ انتخاب می‌کند — نه رنگین‌کمان آشفته</span></div>
+<div class="sk"><code>css-grid</code><span>چیدمان صفحه را مرتب می‌چیند — مثل قفسه‌بندی کتابخانه</span></div>
+<div class="sk"><code>dark-mode</code><span>حالت شب (تاریک) به سایت اضافه می‌کند که چشم را نمی‌آزارد</span></div>
+<div class="sk"><code>email-templates</code><span>ایمیل‌های تبلیغاتی قشنگ می‌سازد که همه‌جا درست نشان داده شوند</span></div>
+<div class="sk"><code>form-ux</code><span>فرم‌های سایت را می‌کند آن‌قدری راحت که کسی نصفه رهایشان نکند</span></div>
+<div class="sk"><code>icon-systems</code><span>آیکون‌های هماهنگ برای کل سایت</span></div>
+<div class="sk"><code>modern-css</code><span>ترفندهای جدید و جذاب CSS</span></div>
+<div class="sk"><code>radix-ui</code><span>قطعات سایت که برای همه کار می‌کنند، حتی با کیبورد</span></div>
+<div class="sk"><code>responsive-design</code><span>⭐ سایتی می‌سازد که روی موبایل، تبلت و کامپیوتر همه قشنگ دیده شود</span></div>
+<div class="sk"><code>skeleton-screens</code><span>وقتی صفحه دارد لود می‌شود، به‌جای صفحهٔ خالی، شکل خاکستری نشان می‌دهد</span></div>
+<div class="sk"><code>ui-animation</code><span>حرکت‌های نرم و خوشگل به سایت می‌دهد</span></div>
+<div class="sk"><code>ui-design-systems</code><span>دفترچهٔ ظاهر سایت را یک‌بار می‌سازد و همه‌جا از آن استفاده می‌شود</span></div>
+<div class="sk"><code>ux-heuristics</code><span>مثل منتقد سینما، سایتت را از نظر راحتی استفاده نقد می‌کند</span></div>
+<div class="sk"><code>ux-research</code><span>می‌رود سراغ کاربرهای واقعی و می‌پرسد چه دوست دارند</span></div>
+<div class="sk"><code>view-transitions</code><span>رفتن از یک صفحه به صفحهٔ دیگر را نرم و قشنگ می‌کند</span></div>
+<div class="sk"><code>web-typography</code><span>فونت‌ها را طوری می‌چیند که خواندن لذت‌بخش باشد</span></div>
+
+<!-- ================= Frameworks ================= -->
+<h2 class="cat"><span class="ico">🏗️</span> فریم‌ورک‌ها (ابزارهای ساخت) <small>(۵۷ تا)</small></h2>
+<p class="catnote">فریم‌ورک مثل کیت لگو است: به‌جای اینکه همه‌چیز را از صفر بسازی، قطعات آماده را سر هم می‌کنی. هر کدام مال یک زبان یا ابزار است.</p>
+<p class="foryou">⭐ برای تو: nextjs-best-practices را حتماً بگیر (پرکاربردترین برای سایت‌سازی) و بقیه را وقتی لازم شد.</p>
+
+<div class="sk hot"><code>nextjs-best-practices</code><span>⭐ بهترین روش‌های Next.js — محبوب‌ترین ابزار ساخت سایت الان</span></div>
+<div class="sk"><code>nextjs-upgrade</code><span>Next.js را بدون خرابکاری به نسخهٔ جدید می‌بَرد</span></div>
+<div class="sk"><code>react-patterns</code><span>روش‌های درست کار با React</span></div>
+<div class="sk"><code>react-hook-form</code><span>فرم‌های React را تمیز و راحت مدیریت می‌کند</span></div>
+<div class="sk"><code>react-router</code><span>مسیریابی صفحات در React — کدام لینک کدام صفحه را باز کند</span></div>
+<div class="sk"><code>react-server-components</code><span>تکنیک جدید React: بخشی از صفحه در سرور ساخته می‌شود و همه‌چیز سریع‌تر می‌شود</span></div>
+<div class="sk"><code>redux-toolkit</code><span>حافظهٔ مشترک برنامهٔ React را مدیریت می‌کند</span></div>
+<div class="sk"><code>zustand</code><span>همان حافظهٔ مشترک، ولی سبک‌تر و ساده‌تر</span></div>
+<div class="sk"><code>tanstack-query</code><span>داده‌هایی که از اینترنت می‌آید را هوشمند نگه می‌دارد</span></div>
+<div class="sk"><code>tanstack-router</code><span>مسیریابی خیلی دقیق و امن برای React</span></div>
+<div class="sk"><code>trpc</code><span>ارتباط بین بخش جلو و عقب برنامه بدون اشتباه تایپی</span></div>
+<div class="sk"><code>vue-patterns</code><span>روش‌های درست کار با Vue (رقایب React)</span></div>
+<div class="sk"><code>nuxt</code><span>فریم‌ورک کامل برای Vue — مثل Next.js ولی برای Vue</span></div>
+<div class="sk"><code>sveltekit</code><span>فریم‌ورک Svelte — سبک و سریع</span></div>
+<div class="sk"><code>solidjs</code><span>فریم‌ورک Solid — خیلی سریع</span></div>
+<div class="sk"><code>angular-developer</code><span>فریم‌ورک Angular گوگل — برای برنامه‌های بزرگ شرکت‌ها</span></div>
+<div class="sk"><code>alpinejs</code><span>برای وقتی که فقط چند حرکت ساده لازم داری، بدون برنامهٔ سنگین</span></div>
+<div class="sk"><code>htmx</code><span>سایت تعاملی می‌سازد تقریباً بدون جاوااسکریپت</span></div>
+<div class="sk"><code>web-components</code><span>قطعاتی که در هر سایتی کار می‌کنند (استاندارد وب)</span></div>
+<div class="sk"><code>d3</code><span>نمودارها و شکل‌های داده‌ای چشمگیر می‌کشد</span></div>
+<div class="sk"><code>threejs</code><span>گرافیک سه‌بعدی داخل مرورگر</span></div>
+<div class="sk"><code>phaser-games</code><span>بازی مرورگری می‌سازد</span></div>
+<div class="sk"><code>remotion-video</code><span>ویدیو با کد می‌سازد — انیمیشن‌های برنامه‌نویسی‌شده</span></div>
+<div class="sk"><code>django-patterns</code><span>فریم‌ورک محبوب پایتون برای سایت — روش‌های درست کار با آن</span></div>
+<div class="sk"><code>fastapi-patterns</code><span>ساخت API با پایتون، سریع و مدرن</span></div>
+<div class="sk"><code>flask</code><span>فریم‌ورک کوچک و سادهٔ پایتون</span></div>
+<div class="sk"><code>rails-patterns</code><span>فریم‌ورک Ruby on Rails — روش‌های درست کار</span></div>
+<div class="sk"><code>laravel-patterns</code><span>فریم‌ورک محبوب PHP — روش‌های درست کار</span></div>
+<div class="sk"><code>livewire</code><span>سایت تعاملی با PHP، بدون جاوااسکریپت زیاد</span></div>
+<div class="sk"><code>symfony</code><span>فریم‌ورک PHP برای پروژه‌های بزرگ</span></div>
+<div class="sk"><code>spring-boot</code><span>فریم‌ورک محبوب جاوا برای بک‌اند</span></div>
+<div class="sk"><code>quarkus-java</code><span>جاوا برای دنیای ابر — سبک و سریع</span></div>
+<div class="sk"><code>ktor</code><span>فریم‌ورک وب زبان Kotlin</span></div>
+<div class="sk"><code>gin-go</code><span>فریم‌ورک وب زبان Go</span></div>
+<div class="sk"><code>axum-rust</code><span>فریم‌ورک وب زبان Rust</span></div>
+<div class="sk"><code>dotnet-core</code><span>فریم‌ورک مایکروسافت .NET</span></div>
+<div class="sk"><code>express-api</code><span>ساخت API با Node.js به روش کلاسیک</span></div>
+<div class="sk"><code>fastify</code><span>مثل Express ولی سریع‌تر</span></div>
+<div class="sk"><code>nestjs-patterns</code><span>Express منظم و سازمانی — برای پروژه‌های بزرگ Node.js</span></div>
+<div class="sk"><code>hono</code><span>فریم‌ورک بسیار سبک برای سرورهای لبه و سریع</span></div>
+<div class="sk"><code>node-cli-apps</code><span>ابزارهای خط فرمان با Node.js می‌سازد</span></div>
+<div class="sk"><code>bun-runtime</code><span>ران‌تایم جدید و خیلی سریع جایگزین Node</span></div>
+<div class="sk"><code>deno</code><span>ران‌تایم امن Node (از سازندهٔ همان Node)</span></div>
+<div class="sk"><code>effect-ts</code><span>روش پیشرفته مدیریت خطا در TypeScript</span></div>
+<div class="sk"><code>typescript-patterns</code><span>روش‌های خوب نوشتن TypeScript</span></div>
+<div class="sk"><code>electron</code><span>برنامهٔ ویندوز/مک با فناوری وب می‌سازد — مثل VS Code</span></div>
+<div class="sk"><code>tauri</code><span>مثل Electron ولی خیلی سبک‌تر</span></div>
+<div class="sk"><code>qt6-widgets</code><span>برنامهٔ دسکتاپ با Qt</span></div>
+<div class="sk"><code>flutter-patterns</code><span>اپ موبایل با Flutter (یک کد، اندروید و iOS)</span></div>
+<div class="sk"><code>chrome-extensions</code><span>افزونهٔ مرورگر کروم می‌سازد</span></div>
+<div class="sk"><code>vscode-extensions</code><span>افزونه برای VS Code می‌سازد</span></div>
+<div class="sk"><code>pwa</code><span>سایتی می‌سازد که مثل اپلیکیشن نصب شود و آفلاین هم کار کند</span></div>
+<div class="sk"><code>webassembly</code><span>کدهای خیلی سریع داخل مرورگر اجرا می‌کند</span></div>
+<div class="sk"><code>phoenix-liveview</code><span>سایت بلادرنگ با زبان Elixir</span></div>
+<div class="sk"><code>payload-cms</code><span>سیستم مدیریت محتوا برای سایت</span></div>
+<div class="sk"><code>sanity-cms</code><span>سیستم مدیریت محتوا ابری</span></div>
+<div class="sk"><code>strapi</code><span>CMS بدون سر (بک‌اند آماده)</span></div>
+
+<!-- ================= Integration ================= -->
+<h2 class="cat"><span class="ico">🔌</span> اتصال به سرویس‌های دیگر <small>(۴۴ تا)</small></h2>
+<p class="catnote">می‌خواهی سایتت پرداخت داشته باشد؟ پیامک بفرستد؟ به تلگرام وصل شود؟ این بخش پل‌های ارتباطی است.</p>
+<p class="foryou">⭐ برای تو: telegram-bots برای اتوماسیون مارکتینگ، posthog و google-analytics-4 برای تحلیل، stripe-integration برای پرداخت مشتری‌ها.</p>
+
+<div class="sk hot"><code>google-analytics-4</code><span>⭐ تحلیل بازدیدکنندگان سایت — می‌گوید چند نفر آمدند، از کجا، چه کردند</span></div>
+<div class="sk hot"><code>stripe-integration</code><span>⭐ درگاه پرداخت بین‌المللی به سایت وصل می‌کند</span></div>
+<div class="sk"><code>posthog</code><span>مثل دوربین محترمانه داخل محصول: می‌بیند کاربرها چطور استفاده می‌کنند</span></div>
+<div class="sk"><code>telegram-bots</code><span>⭐ ربات تلگرام می‌سازد — برای فروش و اطلاع‌رسانی خیلی به‌درد می‌خورد</span></div>
+<div class="sk"><code>discord-bots</code><span>ربات دیسکورد می‌سازد</span></div>
+<div class="sk"><code>slack-apps</code><span>اپ برای اسلک می‌سازد</span></div>
+<div class="sk"><code>whatsapp-api</code><span>پیام‌های خودکار واتساپ بیزینس</span></div>
+<div class="sk"><code>twilio-communications</code><span>پیامک و تماس تلفنی خودکار</span></div>
+<div class="sk"><code>resend-email</code><span>ایمیل برنامه‌ای می‌فرستد — ساده و مدرن</span></div>
+<div class="sk"><code>sendgrid-email</code><span>ایمیل انبوه می‌فرستد</span></div>
+<div class="sk"><code>courier-notifications</code><span>پیام‌ها را به همه‌جا می‌فرستد: ایمیل، پیامک، پوش</span></div>
+<div class="sk"><code>pusher-ably</code><span>اطلاعات زنده بین کاربرها می‌چرخاند — مثل چت آنی</span></div>
+<div class="sk"><code>webhook-patterns</code><span>روش مطمئن «سرویس دیگر به برنامهٔ تو خبر بدهد»</span></div>
+<div class="sk"><code>file-uploads</code><span>آپلود امن فایل کاربرها</span></div>
+<div class="sk"><code>cloudinary</code><span>عکس‌ها را ذخیره، بهینه و تحویل می‌دهد</span></div>
+<div class="sk"><code>algolia-search</code><span>جستجوی فوری و هوشمند داخل سایت</span></div>
+<div class="sk"><code>apollo-graphql</code><span>گرافQL با Apollo</span></div>
+<div class="sk"><code>auth0-integration</code><span>ورود و ثبت‌نام کاربرها را آماده می‌کند</span></div>
+<div class="sk"><code>clerk-auth</code><span>همان کار ورود کاربرها، مدرن و خوشگل</span></div>
+<div class="sk"><code>better-auth</code><span>ورود کاربرها، سبک و متن‌باز</span></div>
+<div class="sk"><code>supabase-auth</code><span>ورود کاربرها با Supabase</span></div>
+<div class="sk"><code>firebase-integration</code><span>جعبه‌ابزار کامل گوگل برای اپ‌ها</span></div>
+<div class="sk"><code>supabase-postgres</code><span>دیتابیس + بک‌اند آماده با Supabase</span></div>
+<div class="sk"><code>github-api</code><span>با گیت‌هاب برنامه‌نویسی می‌کند: مخزن، PR، ایشو</span></div>
+<div class="sk"><code>linear-api</code><span>با ابزار مدیریت کار Linear کار می‌کند</span></div>
+<div class="sk"><code>jira-api</code><span>با Jira کار می‌کند</span></div>
+<div class="sk"><code>notion-automation</code><span>نوشته‌ها و جدول‌های Notion را خودکار می‌کند</span></div>
+<div class="sk"><code>n8n-workflows</code><span>اتوماسیون با n8n — مثل لگوکارِ کارهای تکراری</span></div>
+<div class="sk"><code>google-calendar-api</code><span>تقویم گوگل را مدیریت می‌کند</span></div>
+<div class="sk"><code>google-maps-api</code><span>نقشه به سایت اضافه می‌کند</span></div>
+<div class="sk"><code>mapbox</code><span>نقشه، سبک و قشنگ‌تر</span></div>
+<div class="sk"><code>google-workspace</code><span>با گوگل‌داک و شیت و درایو کار می‌کند</span></div>
+<div class="sk"><code>hubspot</code><span>CRM مشتری‌ها را مدیریت می‌کند</span></div>
+<div class="sk"><code>salesforce</code><span>بزرگ‌ترین CRM دنیا را وصل می‌کند</span></div>
+<div class="sk"><code>shopify-apps</code><span>اپ برای فروشگاه‌های شاپیفای می‌سازد</span></div>
+<div class="sk"><code>lemon-squeezy</code><span>فروش محصول دیجیتال — مثل گیت‌هاب ولی برای فروش</span></div>
+<div class="sk"><code>i18n</code><span>سایت چندزبانه می‌سازد</span></div>
+<div class="sk"><code>sentry-setup</code><span>وقتی سایتت خطا بدهد، بلافاصله خبرت می‌کند</span></div>
+<div class="sk"><code>sentry-workflow</code><span>خطاها را دسته‌بندی و مدیریت می‌کند</span></div>
+<div class="sk"><code>composio-tools</code><span>با یک اتصال، به صدها سرویس دیگر وصل می‌شود</span></div>
+<div class="sk"><code>inngest</code><span>کارهای پس‌زمینه‌ای مطمئن — حتی اگر وسط کار قطع شود، ادامه می‌دهد</span></div>
+<div class="sk"><code>tinybird-pipelines</code><span>آمار و تحلیل لحظه‌ای</span></div>
+<div class="sk"><code>typefully-social</code><span>پست‌های شبکه اجتماعی را زمان‌بندی می‌کند</span></div>
+<div class="sk"><code>x-api</code><span>با توییتر/ایکس برنامه‌نویسی می‌کند</span></div>
+<div class="sk"><code>youtube-api</code><span>با یوتیوب کار می‌کند: ویدیو، آمار، نظرات</span></div>
+
+<!-- ================= DevOps ================= -->
+<h2 class="cat"><span class="ico">🚢</span> راه‌اندازی و نگهداری (دواپس) <small>(۳۸ تا)</small></h2>
+<p class="catnote">ساخت سایت یکی است؛ «روی اینترنت گذاشتن و روشن نگه‌داشتنش» یکی دیگر. این بخش همان کاری است.</p>
+<p class="foryou">⭐ برای تو: فعلاً فقط docker-best-practices و ci-cd-pipelines کافی است؛ بقیه وقتی پروژه جدی شد.</p>
+
+<div class="sk"><code>docker-best-practices</code><span>⭐ برنامه را با همهٔ وسایلش داخل یک جعبه می‌بندد تا همه‌جا یکسان کار کند</span></div>
+<div class="sk"><code>docker-compose</code><span>چند جعبه را با هم هماهنگ راه می‌اندازد</span></div>
+<div class="sk"><code>ci-cd-pipelines</code><span>⭐ هر تغییر کد، خودکار تست و منتشر می‌شود — مثل نوار کارخانه</span></div>
+<div class="sk"><code>ci-cd</code><span>همان نوار کارخانه، برای چند پلتفرم</span></div>
+<div class="sk"><code>gitlab-ci</code><span>نوار کارخانهٔ گیت‌لب</span></div>
+<div class="sk"><code>jenkins</code><span>نوار کارخانهٔ کلاسیک جنتکینز</span></div>
+<div class="sk"><code>kubernetes</code><span>مدیر صدها جعبهٔ داکر — برای وقتی خیلی بزرگ شدی</span></div>
+<div class="sk"><code>helm-charts</code><span>بسته‌های آماده برای کوبیرنتیز</span></div>
+<div class="sk"><code>kustomize</code><span>تنظیم کوبیرنتیز بدون دردسر</span></div>
+<div class="sk"><code>argo-cd</code><span>انتشار خودکار روی کوبیرنتیز</span></div>
+<div class="sk"><code>terraform</code><span>سرورها را با کد می‌سازد — به‌جای کلیک کلیک</span></div>
+<div class="sk"><code>pulumi</code><span>مثل ترافورم، ولی با زبان‌های معمولی برنامه‌نویسی</span></div>
+<div class="sk"><code>ansible</code><span>ده‌ها سرور را یک‌جا تنظیم می‌کند</span></div>
+<div class="sk"><code>nginx-config</code><span>تنظیم Nginx — درِ ورودی مشهور سایت‌ها</span></div>
+<div class="sk"><code>caddy</code><span>وب‌سرور ساده که HTTPS را خودکار می‌دهد</span></div>
+<div class="sk"><code>traefik</code><span>مسیرگرد ترافیک کانتینرها</span></div>
+<div class="sk"><code>tls-certificates</code><span>قفل امن (HTTPS) برای سایت</span></div>
+<div class="sk"><code>dns-management</code><span>آدرس‌دهی دامنه‌ها</span></div>
+<div class="sk"><code>deployment-strategies</code><span>روش‌های عوض‌کردن سایت بدون خاموشی: آبی-سبز، قناری</span></div>
+<div class="sk"><code>gitops</code><span>هر چیزی که در گیت هست، همان روی سرور است</span></div>
+<div class="sk"><code>monitoring</code><span>نبض سایت را می‌گیرد و اگر مریض شود خبر می‌دهد</span></div>
+<div class="sk"><code>prometheus</code><span>دستگاه فشارسنج سرورها</span></div>
+<div class="sk"><code>grafana</code><span>نمودارهای زیبا از وضعیت سرورها</span></div>
+<div class="sk"><code>opentelemetry</code><span>ردیابی درخواست در تمام نقشهٔ برنامه</span></div>
+<div class="sk"><code>structured-logging</code><span>دفتر وقایع مرتب و قابل جستجو</span></div>
+<div class="sk"><code>sre-practices</code><span>قواعد مهندسی «سایت همیشه بالا بماند»</span></div>
+<div class="sk"><code>chaos-engineering</code><span>عمداً خرابی می‌سازد تا ببیند سایت مقاوم است یا نه</span></div>
+<div class="sk"><code>cloud-architecture</code><span>طراحی درست روی سرویس‌های ابری</span></div>
+<div class="sk"><code>cost-optimization</code><span>قبض ابر را کم می‌کند</span></div>
+<div class="sk"><code>wrangler</code><span>کد را روی شبکهٔ جهانی کلادفلر اجرا می‌کند</span></div>
+<div class="sk"><code>netlify-platform</code><span>پلتفرم آسان انتشار سایت</span></div>
+<div class="sk"><code>cron-jobs</code><span>کارهای زمان‌دار — «هر روز ساعت ۸ فلان کار را بکن»</span></div>
+<div class="sk"><code>shell-scripting</code><span>اسکریپت‌نویسی ترمینال</span></div>
+<div class="sk"><code>systemd</code><span>سرویس‌های لینوکس را مدیریت می‌کند</span></div>
+<div class="sk"><code>devcontainers</code><span>محیط کدنویسی یکسان برای همهٔ اعضای تیم</span></div>
+<div class="sk"><code>self-hosting</code><span>سرویس‌ها را روی سرور خودت می‌چینی، نه ابر اجاره‌ای</span></div>
+<div class="sk"><code>embedded-systems</code><span>برنامه برای دستگاه‌های کوچک مثل آردوینو</span></div>
+<div class="sk"><code>uv-python</code><span>مدیریت پایتون — سریع و بدون دردسر</span></div>
+
+<!-- ================= Cloud ================= -->
+<h2 class="cat"><span class="ico">☁️</span> ابر (کلود) <small>(۲۹ تا)</small></h2>
+<p class="catnote">ابر یعنی کامپیوترهای غول‌پیکر که اجاره‌شان می‌کنی. این بخش با هر کدام چطور کار کنی.</p>
+<p class="foryou">⭐ برای تو: vercel-platform برای انتشار سایت‌های Next.js کفایت می‌کند.</p>
+
+<div class="sk"><code>vercel-platform</code><span>⭐ محبوب‌ترین جا برای انتشار سایت‌های React و Next.js — چند کلیک</span></div>
+<div class="sk"><code>aws-lambda</code><span>کد اجرا می‌شود بدون سرور، فقط وقتی لازم است</span></div>
+<div class="sk"><code>aws-s3</code><span>انبار فایل‌های آمازون</span></div>
+<div class="sk"><code>aws-cdk</code><span>سرویس‌های آمازون را با کد می‌سازد</span></div>
+<div class="sk"><code>aws-api-gateway</code><span>در ورودی APIهای آمازون</span></div>
+<div class="sk"><code>aws-bedrock</code><span>مدل‌های AI آماده روی آمازون</span></div>
+<div class="sk"><code>aws-cloudfront</code><span>شبکهٔ توزیع محتوا — سایتت برای همه‌جا سریع می‌شود</span></div>
+<div class="sk"><code>aws-ecs-fargate</code><span>کانتینرها روی آمازون</span></div>
+<div class="sk"><code>aws-iam</code><span>چه کسی به چه چیزی دسترسی دارد</span></div>
+<div class="sk"><code>aws-eventbridge</code><span>رویدادها را بین سرویس‌ها می‌پراکند</span></div>
+<div class="sk"><code>aws-sqs-sns</code><span>صف و بلندگو: پیام‌ها را نگه می‌دارد و پخش می‌کند</span></div>
+<div class="sk"><code>aws-step-functions</code><span>زنجیرهٔ کارها را پله‌پله پیش می‌بَرد</span></div>
+<div class="sk"><code>cloud-run</code><span>کانتینر بدون دردسر روی گوگل</span></div>
+<div class="sk"><code>cloudflare-platform</code><span>پلتفرم کلادفلر</span></div>
+<div class="sk"><code>cloudflare-d1</code><span>دیتابیس سبک روی لبهٔ اینترنت</span></div>
+<div class="sk"><code>cloudflare-r2</code><span>انبار فایل بدون هزینهٔ ترافیک</span></div>
+<div class="sk"><code>cloudflare-email</code><span>ایمیل روی کلادفلر</span></div>
+<div class="sk"><code>cloudflare-workers-ai</code><span>مدل‌های AI آمادهٔ کلادفلر</span></div>
+<div class="sk"><code>durable-objects</code><span>حافظهٔ مشترک سریع برای کارهای همزمان</span></div>
+<div class="sk"><code>sandbox-sdk</code><span>کد را در محیط ایزوله اجرا می‌کند</span></div>
+<div class="sk"><code>firebase-functions</code><span>کد بدون سرور روی فایربیس</span></div>
+<div class="sk"><code>azure-functions</code><span>کد بدون سرور روی مایکروسافت آژور</span></div>
+<div class="sk"><code>netlify-edge</code><span>کد روی لبهٔ شبکهٔ نتلیفای</span></div>
+<div class="sk"><code>netlify-functions</code><span>کد بدون سرور روی نتلیفای</span></div>
+<div class="sk"><code>netlify-storage</code><span>ذخیره‌سازی نتلیفای</span></div>
+<div class="sk"><code>fly-io</code><span>انتشار کانتینر نزدیک به کاربرها</span></div>
+<div class="sk"><code>railway-deploy</code><span>انتشار سریع با Railway</span></div>
+<div class="sk"><code>render-deploy</code><span>انتشار ساده با Render</span></div>
+<div class="sk"><code>digitalocean</code><span>سرورهای ساده و اقتصادی دیجیتال‌اوشن</span></div>
+
+<!-- ================= Databases ================= -->
+<h2 class="cat"><span class="ico">🗄️</span> دیتابیس (انبار داده) <small>(۲۹ تا)</small></h2>
+<p class="catnote">دیتابیس مثل کمد فایل‌های خیلی منظم است. هر سایتی که کاربر دارد، به یکی از این‌ها احتیاج دارد.</p>
+<p class="foryou">⭐ برای تو: postgres-best-practices و prisma-orm برای شروع کافی‌اند.</p>
+
+<div class="sk"><code>postgres-best-practices</code><span>⭐ PostgreSQL معروف‌ترین دیتابیس دنیاست؛ این بهترین روش‌هایش را یاد می‌دهد</span></div>
+<div class="sk"><code>prisma-orm</code><span>⭐ با دیتابیس مثل اشیای معمولی کد کار می‌کنی، بدون نوشتن SQL خام</span></div>
+<div class="sk"><code>drizzle-orm</code><span>مثل Prisma ولی سبک‌تر</span></div>
+<div class="sk"><code>typeorm</code><span>ORM قدیمی‌تر برای TypeScript</span></div>
+<div class="sk"><code>kysely</code><span>نوشتن SQL امن با تایپ‌چک</span></div>
+<div class="sk"><code>sqlalchemy</code><span>ORM محبوب پایتون</span></div>
+<div class="sk"><code>sql-optimization</code><span>کوئری‌های کند را سریع می‌کند</span></div>
+<div class="sk"><code>sql-window-functions</code><span>تکنیک‌های حرفه‌ای SQL برای گزارش‌گیری</span></div>
+<div class="sk"><code>data-modeling</code><span>طراحی درست کمد: چی کنار چی بگذاریم</span></div>
+<div class="sk"><code>schema-migrations</code><span>عوض‌کردن ساختار دیتابیس بدون گم‌شدن داده‌ها</span></div>
+<div class="sk"><code>database-backups</code><span>کپی احتیاطی — اگر روزی همه چیز پاک شد، نجاتت می‌دهد</span></div>
+<div class="sk"><code>connection-pooling</code><span>اتصال‌ها را صف می‌کند تا دیتابیس خسته نشود</span></div>
+<div class="sk"><code>redis-patterns</code><span>حافظهٔ برق‌سریع برای کش و شمارنده‌ها</span></div>
+<div class="sk"><code>mongodb-patterns</code><span>دیتابیس سندگرا — داده مثل برگه‌های آزاد</span></div>
+<div class="sk"><code>mysql</code><span>دیتابیس کلاسیک و همه‌جاگیر</span></div>
+<div class="sk"><code>sqlite-patterns</code><span>دیتابیس در یک فایل — برای اپ‌های کوچک عالی</span></div>
+<div class="sk"><code>duckdb-analytics</code><span>تحلیل داده روی لپ‌تاپ، سرعت ابر</span></div>
+<div class="sk"><code>clickhouse-patterns</code><span>تحلیل میلیاردها رکورد</span></div>
+<div class="sk"><code>bigquery</code><span>انبار داده غول‌پیکر گوگل</span></div>
+<div class="sk"><code>snowflake</code><span>انبار داده ابری محبوب</span></div>
+<div class="sk"><code>neon-serverless</code><span>Postgres بدون سرور — فقط وقتی استفاده کنی پول می‌دهی</span></div>
+<div class="sk"><code>supabase-postgres</code><span>Postgres + قابلیت‌های آماده</span></div>
+<div class="sk"><code>cockroachdb</code><span>دیتابیس مقاوم — چند سرور بمیرد، کار می‌کند</span></div>
+<div class="sk"><code>cassandra</code><span>دیتابیس برای حجم عظیم و همیشه‌روشن</span></div>
+<div class="sk"><code>dynamodb</code><span>دیتابیس NoSQL آمازون</span></div>
+<div class="sk"><code>elasticsearch</code><span>جستجوی تمام‌متن قوی</span></div>
+<div class="sk"><code>neo4j</code><span>دیتابیس روابط — مثل نقشهٔ دوستی‌ها</span></div>
+<div class="sk"><code>timescaledb</code><span>برای داده‌های زمان‌دار مثل حسگرها</span></div>
+<div class="sk"><code>convex</code><span>بک‌اند واکنشی برای React — همه‌چیز خودکار آپدیت می‌شود</span></div>
+<div class="sk"><code>firestore</code><span>دیتابیس ابری گوگل برای اپ موبایل و وب</span></div>
+<div class="sk"><code>postgres-full-text-search</code><span>جستجوی متن داخل خود Postgres</span></div>
+<div class="sk"><code>postgres-rls</code><span>هر کاربر فقط دادهٔ خودش را ببیند — قفل در سطح ردیف</span></div>
+
+<!-- ================= Data ================= -->
+<h2 class="cat"><span class="ico">📊</span> داده و تحلیل <small>(۲۵ تا)</small></h2>
+<p class="catnote">داده یعنی اعداد و اطلاعات. این بخش یاد می‌دهد از اعداد، داستان دربیاوری — برای تحلیل کمپین‌های مارکتینگ هم به‌درد می‌خورد.</p>
+<p class="foryou">⭐ برای تو: data-visualization برای گزارش مشتری، web-scraping برای جمع‌کردن داده رقبا.</p>
+
+<div class="sk"><code>data-visualization</code><span>⭐ اعداد خشک را به نمودارِ قابل فهم تبدیل می‌کند</span></div>
+<div class="sk"><code>web-scraping</code><span>⭐ اطلاعات را از سایت‌ها جمع می‌کند — مثل ربات جمع‌آوری آگهی</span></div>
+<div class="sk"><code>pandas-analysis</code><span>جدول‌های بزرگ را در پایتون تحلیل می‌کند</span></div>
+<div class="sk"><code>polars</code><span>مثل pandas ولی خیلی سریع‌تر</span></div>
+<div class="sk"><code>numpy</code><span>ریاضیات سریع برای پایتون</span></div>
+<div class="sk"><code>jupyter-notebooks</code><span>دفتر تعاملی: کد بنویس، جواب را همان‌جا ببین</span></div>
+<div class="sk"><code>streamlit</code><span>با چند خط پایتون، داشبورد تعاملی بساز</span></div>
+<div class="sk"><code>data-cleaning</code><span>داده‌های کثیف را تمیز می‌کند — شسته، مرتب، بی‌خطا</span></div>
+<div class="sk"><code>data-validation</code><span>چک می‌کند داده‌ها درست باشند قبل از استفاده</span></div>
+<div class="sk"><code>data-pipelines</code><span>خط تولید داده: از منبع تا گزارش</span></div>
+<div class="sk"><code>streaming-data</code><span>داده‌ای که لحظه‌لحظه می‌آید را پردازش می‌کند</span></div>
+<div class="sk"><code>ab-testing</code><span>دو نسخه را با هم امتحان می‌کند تا معلوم شود کدام بهتر است — مثل A/B مارکتینگ</span></div>
+<div class="sk"><code>vector-search</code><span>جستجوی معنایی بین اسناد</span></div>
+<div class="sk"><code>rag-patterns</code><span>ربات جواب‌ده از روی اسناد خودت</span></div>
+<div class="sk"><code>fine-tuning</code><span>مدل را با داده خودت مخصوص خودت می‌کند</span></div>
+<div class="sk"><code>apache-airflow</code><span>زمان‌بندی پایپ‌لاین‌های داده</span></div>
+<div class="sk"><code>dagster</code><span>مثل Airflow ولی مدرن‌تر</span></div>
+<div class="sk"><code>apache-kafka</code><span>خط لولهٔ پیام با حجم عظیم</span></div>
+<div class="sk"><code>pyspark</code><span>پردازش داده‌های خیلی بزرگ</span></div>
+<div class="sk"><code>dbt-models</code><span>تبدیل داده‌های خام به گزارش تمیز</span></div>
+<div class="sk"><code>arrow-parquet</code><span>فرمت‌های سریع ذخیرهٔ داده</span></div>
+<div class="sk"><code>geospatial-data</code><span>داده‌های نقشه‌ای و مکانی</span></div>
+<div class="sk"><code>time-series-forecasting</code><span>پیش‌بینی روند آینده</span></div>
+<div class="sk"><code>sql-window-functions</code><span>تکنیک‌های حرفه‌ای SQL</span></div>
+<div class="sk"><code>bigquery</code><span>انبار داده گوگل</span></div>
+
+<!-- ================= Code Quality ================= -->
+<h2 class="cat"><span class="ico">🧹</span> کیفیت کد <small>(۲۴ تا)</small></h2>
+<p class="catnote">کد بد مثل اتاق شلخته است: کار می‌کند ولی هر بار دنبال چیزی می‌گردی. این‌ها اتاق را مرتب نگه می‌دارند.</p>
+<p class="foryou">⭐ برای تو: code-review و modern-python (اگر پایتون کار می‌کنی).</p>
+
+<div class="sk hot"><code>code-review</code><span>⭐ کد را مثل یک همکار باسواد و مهربان بازبینی می‌کند</span></div>
+<div class="sk"><code>modern-python</code><span>⭐ پایتونِ مدرن و تمیز با ابزارهای جدید</span></div>
+<div class="sk"><code>clean-code</code><span>کدی می‌نویسد که آدم بخواندش، نه اینکه رمزگشایی کند</span></div>
+<div class="sk"><code>refactoring</code><span>کد را بدون تغییر رفتار، زیباتر و ساده‌تر می‌کند</span></div>
+<div class="sk"><code>naming-conventions</code><span>اسم‌گذاری درست — کد همان‌قدر خوانا شود که داستان</span></div>
+<div class="sk"><code>error-handling</code><span>خطاها را با احتیاط و آرامش مدیریت می‌کند، نه فریاد</span></div>
+<div class="sk"><code>dead-code-removal</code><span>کدهای بلااستفاده را پیدا و پاک می‌کند</span></div>
+<div class="sk"><code>sharp-edges</code><span>تله‌های پنهان زبان‌های برنامه‌نویسی را نشان می‌دهد</span></div>
+<div class="sk"><code>ponytail</code><span>کوچک‌ترین تغییری که کار را کامل حل کند — نه دست‌وپاچلفتی</span></div>
+<div class="sk"><code>eslint-config</code><span>دستیار سخت‌گیر JavaScript که غلط‌هایت را می‌گیرد</span></div>
+<div class="sk"><code>biome-toolchain</code><span>لینت و فرمت خیلی سریع</span></div>
+<div class="sk"><code>prettier</code><span>کد را خودکار یک‌دست و مرتب می‌کند</span></div>
+<div class="sk"><code>ruff-linter</code><span>لینتر برق‌آسا برای پایتون</span></div>
+<div class="sk"><code>python-type-checking</code><span>غلط‌های تایپی پایتون را قبل از اجرا می‌گیرد</span></div>
+<div class="sk"><code>zod-validation</code><span>داده ورودی را چک می‌کند که درست باشد</span></div>
+<div class="sk"><code>pre-commit-hooks</code><span>قبل از هر ذخیره، خودکار چک می‌کند</span></div>
+<div class="sk"><code>static-analysis</code><span>ماشین کدت را می‌خواند و باگ‌های پنهان را می‌گوید</span></div>
+<div class="sk"><code>semgrep-rules</code><span>قانون‌های امنیتی و کیفی دست‌ساز</span></div>
+<div class="sk"><code>sonarqube</code><span>گزارش کارنامهٔ کد</span></div>
+<div class="sk"><code>property-testing</code><span>تست با هزاران حالت تصادفی</span></div>
+<div class="sk"><code>go-idioms</code><span>کدنویسی اصیل زبان Go</span></div>
+<div class="sk"><code>rust-idioms</code><span>کدنویسی اصیل زبان Rust</span></div>
+<div class="sk"><code>kotlin-idioms</code><span>کدنویسی اصیل زبان Kotlin</span></div>
+<div class="sk"><code>typescript-patterns</code><span>الگوهای خوب TypeScript</span></div>
+
+<!-- ================= Testing ================= -->
+<h2 class="cat"><span class="ico">🧪</span> تست <small>(۲۱ تا)</small></h2>
+<p class="catnote">تست یعنی قبل از دادن کار به مشتری، خودت مطمئن شوی درست کار می‌کند. مثل امتحانِ قبل از تحویل.</p>
+<p class="foryou">⭐ برای تو: playwright-e2e — سایت‌هایت را خودکار مثل آدم واقعی تست می‌کند.</p>
+
+<div class="sk hot"><code>playwright-e2e</code><span>⭐ رباتی که سایتت را مثل آدم باز می‌کند، کلیک می‌کند و چک می‌کند</span></div>
+<div class="sk"><code>cypress-e2e</code><span>همان کار، با ابزار محبوب دیگر</span></div>
+<div class="sk"><code>vitest-testing</code><span>تست سریع برای کدهای جاوااسکریپت</span></div>
+<div class="sk"><code>jest-strategies</code><span>تست با Jest — کلاسیک و پرمصرف</span></div>
+<div class="sk"><code>testing-library</code><span>تست به شکل دیدِ کاربر، نه جزئیات کد</span></div>
+<div class="sk"><code>pytest-patterns</code><span>تست پایتون با pytest</span></div>
+<div class="sk"><code>go-testing</code><span>تست در زبان Go</span></div>
+<div class="sk"><code>api-testing</code><span>تست پشت‌صحنهٔ سایت (API)</span></div>
+<div class="sk"><code>contract-testing</code><span>چک می‌کند دو برنامه هنوز با هم تفاهم دارند</span></div>
+<div class="sk"><code>msw-mocking</code><span>سرور قلابی برای تست بدون اینترنت واقعی</span></div>
+<div class="sk"><code>testcontainers</code><span>دیتابیس واقعی فقط برای مدت تست بالا می‌آید</span></div>
+<div class="sk"><code>flaky-tests</code><span>تست‌های «گاهی پاس گاهی رد» را درمان می‌کند</span></div>
+<div class="sk"><code>mutation-testing</code><span>تست‌هایت را خودش امتحان می‌کند که واقعاً بیدارند</span></div>
+<div class="sk"><code>fuzz-testing</code><span>داده‌های عجیب و تصادفی می‌دهد ببیند برنامه نترکد</span></div>
+<div class="sk"><code>load-testing</code><span>هزار نفر همزمان شبیه‌سازی می‌کند ببیند سایت پایین می‌آید یا نه</span></div>
+<div class="sk"><code>visual-regression</code><span>چک می‌کند ظاهر سایت ناخواسته عوض نشده باشد</span></div>
+<div class="sk"><code>accessibility-testing</code><span>چک می‌کند سایت برای همه قابل استفاده باشد</span></div>
+<div class="sk"><code>selenium</code><span>پدربزرگِ ابزارهای تست مرورگر</span></div>
+<div class="sk"><code>appium</code><span>تست اپ موبایل</span></div>
+<div class="sk"><code>mobile-testing</code><span>تست اپ‌های اندروید و iOS</span></div>
+<div class="sk"><code>postman</code><span>امتحان API با کلکسیون آماده</span></div>
+<div class="sk"><code>testing-handbook</code><span>کتاب راهنمای کلی تست</span></div>
+
+<!-- ================= Security ================= -->
+<h2 class="cat"><span class="ico">🔒</span> امنیت <small>(۳۶ تا)</small></h2>
+<p class="catnote">امنیت یعنی در و قفل سایت. هکرها همیشه در را امتحان می‌کنند — این‌ها قفل‌ها را محکم می‌کنند.</p>
+<p class="foryou">⭐ برای تو: security-hardening و owasp-top-10 برای هر سایتی که تحویل مشتری می‌دهی ضروری است.</p>
+
+<div class="sk hot"><code>security-hardening</code><span>⭐ ده حملهٔ معروف دنیا را با کد خنثی می‌کند</span></div>
+<div class="sk"><code>owasp-top-10</code><span>چک‌لیست ده خطر برتر امنیتی وب</span></div>
+<div class="sk"><code>security-audit</code><span>مثل بازرس، کل سیستم را قدم‌به‌قدم گشت می‌زند</span></div>
+<div class="sk"><code>pentest-methodology</code><span>روش حرفه‌ای نفوذ مجاز برای پیدا کردن ضعف‌ها</span></div>
+<div class="sk"><code>burpsuite-analysis</code><span>با ابزار معروف هکرهای اخلاقی تست می‌کند</span></div>
+<div class="sk"><code>dast-zap</code><span>اسکن خودکار ضعف‌ها با ZAP</span></div>
+<div class="sk"><code>sql-injection</code><span>جلوی معروف‌ترین حملهٔ دنیا (دزدی با فرم) را می‌گیرد</span></div>
+<div class="sk"><code>xss-prevention</code><span>جلوی تزریق کد بد به صفحه‌ها را می‌گیرد</span></div>
+<div class="sk"><code>csrf-protection</code><span>جلوی دستورهای قلابی از طرف کاربر را می‌گیرد</span></div>
+<div class="sk"><code>ssrf-prevention</code><span>جلوی فریبِ سرور برای بازکردن درهای داخلی را می‌گیرد</span></div>
+<div class="sk"><code>api-security</code><span>در ورودی برنامه‌ها را امن می‌کند</span></div>
+<div class="sk"><code>jwt-handling</code><span>بلیت‌های ورود (JWT) را درست صادر و چک می‌کند</span></div>
+<div class="sk"><code>oauth-oidc</code><span>ورود با گوگل و... را درست پیاده می‌کند</span></div>
+<div class="sk"><code>session-management</code><span>نشست کاربرها را امن نگه می‌دارد</span></div>
+<div class="sk"><code>password-security</code><span>پسوردها را طوری ذخیره می‌کند که حتی اگر دزد رفت، نخواند</span></div>
+<div class="sk"><code>two-factor-auth</code><span>ورود دومرحله‌ای — حتی پسورد دزد رفت، حساب امن می‌ماند</span></div>
+<div class="sk"><code>passkeys-webauthn</code><span>ورود بدون پسورد با اثر انگشت و...</span></div>
+<div class="sk"><code>rbac-authorization</code><span>نقش‌ها: مدیر، نویسنده، بازدیدکننده — هر کس فقط کار خودش</span></div>
+<div class="sk"><code>saml-sso</code><span>یک ورود برای همهٔ سرویس‌های سازمان</span></div>
+<div class="sk"><code>encryption</code><span>داده‌ها را رمز می‌کند که بدون کلید، نامفهوم باشند</span></div>
+<div class="sk"><code>secrets-management</code><span>کلیدها و رمزها را امن نگه می‌دارد، نه داخل کد</span></div>
+<div class="sk"><code>insecure-defaults</code><span>تنظیمات پیش‌فرض بی‌خطر را پیدا می‌کند</span></div>
+<div class="sk"><code>content-security-policy</code><span>دستور امنیتی به مرورگر: فقط از این‌جاها بارگیری کن</span></div>
+<div class="sk"><code>cors-configuration</code><span>چه سایتی حق دارد با API تو حرف بزند</span></div>
+<div class="sk"><code>prompt-injection</code><span>جلوی فریب دادن ربات‌های AI را می‌گیرد — برای کارهای AI مهم است</span></div>
+<div class="sk"><code>threat-modeling</code><span>قبل از ساختن، فکر می‌کند هکر از کجا می‌تواند برود</span></div>
+<div class="sk"><code>differential-review</code><span>فقط تغییرهای تازه را از نظر امنیتی می‌سنجد</span></div>
+<div class="sk"><code>audit-logging</code><span>دفتر ثبت «کی، کِی، چه کاری کرد» برای حسابرسی</span></div>
+<div class="sk"><code>container-security</code><span>جعبه‌های داکر را امن می‌کند</span></div>
+<div class="sk"><code>cloud-security-posture</code><span>تنظیمات ابری را امن چک می‌کند</span></div>
+<div class="sk"><code>supply-chain-security</code><span>چک می‌کند کتابخانه‌هایی که نصب می‌کنی تمیز باشند</span></div>
+<div class="sk"><code>timing-analysis</code><span>حملاتی که از «زمان جواب» راز می‌دزدند</span></div>
+<div class="sk"><code>smart-contract-security</code><span>امنیت قراردادهای بلاکچین</span></div>
+<div class="sk"><code>gdpr-compliance</code><span>قوانین حفاظت از دادهٔ کاربران اروپا</span></div>
+<div class="sk"><code>soc2-compliance</code><span>آماده‌سازی گواهی امنیتی SOC 2</span></div>
+<div class="sk"><code>firebase-apk-scan</code><span>اسکن اپ اندروید برای ضعف‌های فایربیس</span></div>
+
+<!-- ================= Performance ================= -->
+<h2 class="cat"><span class="ico">⚡</span> سرعت <small>(۱۷ تا)</small></h2>
+<p class="catnote">سایت کند مثل مغازه‌ای است که نیم‌ساعت معطل نگهت می‌دارد: مشتری می‌رود. این‌ها سایتت را تند می‌کنند.</p>
+<p class="foryou">⭐ برای تو: web-core-vitals مستقیم روی سئو اثر دارد؛ caching-strategies و image-optimization هم سودهای بزرگ می‌دهند.</p>
+
+<div class="sk hot"><code>web-core-vitals</code><span>⭐ سه معیار طلایی سرعت گوگل — مستقیم روی رتبهٔ سئو اثر دارد</span></div>
+<div class="sk"><code>caching-strategies</code><span>⭐ چیزهای پرتکرار را یادداشت می‌کند تا هر بار از اول نسازد</span></div>
+<div class="sk"><code>image-optimization</code><span>⭐ عکس‌ها را سبک می‌کند بدون اینکه کیفیت لو برود</span></div>
+<div class="sk"><code>bundle-optimization</code><span>بار فایل‌های کد را سبک می‌کند</span></div>
+<div class="sk"><code>lazy-loading</code><span>فقط چیزی که لازم است لود شود — بقیه بعداً</span></div>
+<div class="sk"><code>layout-shift</code><span>جلوی پریدن صفحه موقع لود را می‌گیرد</span></div>
+<div class="sk"><code>cdn-configuration</code><span>سایتت را در چند جای دنیا کپی می‌کند تا نزدیک‌ترین جواب بدهد</span></div>
+<div class="sk"><code>speculation-rules</code><span>حدس می‌زند کجا می‌روی و از الان آماده‌اش می‌کند</span></div>
+<div class="sk"><code>nextjs-cache</code><span>کش مخصوص Next.js</span></div>
+<div class="sk"><code>react-performance</code><span>ری‌اکت را از دندون‌درد نجات می‌دهد</span></div>
+<div class="sk"><code>node-performance</code><span>سرعت سرور Node.js</span></div>
+<div class="sk"><code>python-performance</code><span>سرعت پایتون</span></div>
+<div class="sk"><code>go-performance</code><span>سرعت Go</span></div>
+<div class="sk"><code>performance-profiling</code><span>با دماسنج پیداکردن دقیق جای کندی</span></div>
+<div class="sk"><code>n-plus-one-queries</code><span>باگ مشهور «صد بار پرسیدن به‌جای یک بار» را پیدا می‌کند</span></div>
+<div class="sk"><code>memory-leaks</code><span>نشتی حافظه — جایی که حافظه بی‌صدا تمام می‌شود — را می‌گیرد</span></div>
+<div class="sk"><code>web-workers</code><span>کار سنگین را از خیابان اصلی به کوچهٔ موازی می‌بَرد</span></div>
+
+<!-- ================= Mobile ================= -->
+<h2 class="cat"><span class="ico">📱</span> موبایل <small>(۱۸ تا)</small></h2>
+<p class="catnote">اگر خواستی به‌جای سایت، اپ موبایل بسازی، این بخش آنجاست.</p>
+<p class="foryou">⭐ برای تو: فعلاً اولویت نیست؛ اگر مشتری اپ خواست، expo-deployment و swiftui-patterns شروع خوب‌اند.</p>
+
+<div class="sk"><code>expo-deployment</code><span>انتشار اپ با Expo — راحت‌ترین راه</span></div>
+<div class="sk"><code>expo-api-routes</code><span>بخش سرور داخل اپ Expo</span></div>
+<div class="sk"><code>expo-native-ui</code><span>قطعات نیتیو داخل Expo</span></div>
+<div class="sk"><code>swiftui-patterns</code><span>اپ آیفون با زبان قشنگ SwiftUI</span></div>
+<div class="sk"><code>jetpack-compose</code><span>اپ اندروید با روش جدید Compose</span></div>
+<div class="sk"><code>kotlin-multiplatform</code><span>یک کد، هم اندروید هم iOS</span></div>
+<div class="sk"><code>react-native-performance</code><span>سرعت اپ‌های React Native</span></div>
+<div class="sk"><code>react-native-upgrade</code><span>ارتقای React Native بدون شکستن</span></div>
+<div class="sk"><code>push-notifications</code><span>اعلان روی صفحهٔ گوشی کاربر</span></div>
+<div class="sk"><code>in-app-purchases</code><span>خرید داخل اپ</span></div>
+<div class="sk"><code>app-store-release</code><span>گذاشتن اپ در اپ‌استور با همهٔ قوانینش</span></div>
+<div class="sk"><code>fastlane</code><span>انتشار اپ را خودکار می‌کند</span></div>
+<div class="sk"><code>biometric-auth</code><span>ورود با اثر انگشت و چهره</span></div>
+<div class="sk"><code>deep-links</code><span>لینکی که مستقیم داخل اپ باز می‌شود</span></div>
+<div class="sk"><code>offline-first</code><span>اپی که حتی بدون اینترنت کار می‌کند و بعد همگام می‌شود</span></div>
+<div class="sk"><code>crash-reporting</code><span>هر جا اپ ترکید، گزارشش می‌رسد</span></div>
+<div class="sk"><code>mobile-app-security</code><span>امنیت اپ موبایل</span></div>
+<div class="sk"><code>mobile-testing</code><span>تست اپ موبایل</span></div>
+
+<!-- ================= Documentation ================= -->
+<h2 class="cat"><span class="ico">📚</span> مستندسازی <small>(۱۸ تا)</small></h2>
+<p class="catnote">مستند یعنی دفترچهٔ راهنما. خوب بنویسی، بعداً خودت و بقیه ممنونت می‌شوند.</p>
+<p class="foryou">⭐ برای تو: readme-writing و api-docs برای پروژه‌هایت؛ mermaid-diagrams برای ارائهٔ شفاف به مشتری.</p>
+
+<div class="sk"><code>readme-writing</code><span>⭐ صفحهٔ اول پروژه را می‌نویسد که هر کس آمد بفهمد چیست</span></div>
+<div class="sk"><code>api-docs</code><span>⭐ دفترچهٔ API می‌نویسد که برنامه‌نویس‌ها واقعاً استفاده کنند</span></div>
+<div class="sk"><code>mermaid-diagrams</code><span>⭐ نمودار با نوشتن متن ساده — برای توضیح ایده به مشتری عالی</span></div>
+<div class="sk"><code>openapi-spec</code><span>مستند استاندارد API (همان Swagger)</span></div>
+<div class="sk"><code>diataxis-docs</code><span>روش حرفه‌ای چیدن مستندات</span></div>
+<div class="sk"><code>docs-site</code><span>سایت مستندات می‌سازد</span></div>
+<div class="sk"><code>adr-records</code><span>دفترچهٔ «چرا این تصمیم را گرفتیم»</span></div>
+<div class="sk"><code>c4-model</code><span>نقشهٔ معماری در چهار سطح ساده</span></div>
+<div class="sk"><code>plantuml</code><span>نمودار با متن، سبک مهندسی</span></div>
+<div class="sk"><code>latex</code><span>اسناد علمی و ریاضیِ تمیز</span></div>
+<div class="sk"><code>tsdoc-jsdoc</code><span>توضیح داخل کد جاوااسکریپت</span></div>
+<div class="sk"><code>python-docstrings</code><span>توضیح داخل کد پایتون</span></div>
+<div class="sk"><code>storybook</code><span>آلبوم عکسِ قطعات UI: هر کامپوننت جدا نمایش داده می‌شود</span></div>
+<div class="sk"><code>runbooks</code><span>دفترچهٔ «وقتی خراب شد، این کارها را بکن»</span></div>
+<div class="sk"><code>pdf-handling</code><span>کار با فایل‌های PDF</span></div>
+<div class="sk"><code>docx</code><span>فایل ورد</span></div>
+<div class="sk"><code>xlsx</code><span>فایل اکسل</span></div>
+<div class="sk"><code>pptx</code><span>فایل پاورپوینت</span></div>
+
+<!-- ================= Architecture ================= -->
+<h2 class="cat"><span class="ico">🏛️</span> معماری نرم‌افزار <small>(۲۷ تا)</small></h2>
+<p class="catnote">معماری یعنی نقشهٔ کلی ساختمان: کدام اتاق کجا باشد. برنامهٔ بزرگ بدون نقشه، خرابهٔ خطرناک می‌شود.</p>
+<p class="foryou">⭐ برای تو: system-design و api-design وقتی پروژه‌هایت بزرگ شد؛ فعلاً عجله‌ای نیست.</p>
+
+<div class="sk"><code>system-design</code><span>نقشهٔ کل سیستم‌های بزرگ — سؤال اصلی مصاحبه‌های ارشد هم هست</span></div>
+<div class="sk"><code>api-design</code><span>طراحی پشت‌صحنهٔ تمیز و منطقی</span></div>
+<div class="sk"><code>design-patterns</code><span>۲۳ ترفند کلاسیک حل مسئله — مثل دستورهای پخت استادها</span></div>
+<div class="sk"><code>solid-principles</code><span>پنج قانون طلایی کدِ مقاوم</span></div>
+<div class="sk"><code>clean-architecture</code><span>جداسازی مغز برنامه از ظاهرش</span></div>
+<div class="sk"><code>hexagonal-architecture</code><span>مغز برنامه مستقل، ابزارها قابل تعویض</span></div>
+<div class="sk"><code>domain-driven-design</code><span>برنامه را با زبان کسب‌وکار طراحی کن، نه زبان فنی</span></div>
+<div class="sk"><code>component-patterns</code><span>قطعات UI که بزرگ که می‌شوند آشفته نشوند</span></div>
+<div class="sk"><code>microservices</code><span>برنامه را به رستوران‌های کوچک جدا تقسیم کن</span></div>
+<div class="sk"><code>modular-monolith</code><span>یک رستوران با آشپزخانه‌های جدا — ساده‌تر از میکروسرویس</span></div>
+<div class="sk"><code>event-driven-architecture</code><span>برنامه با «خبرها» کار می‌کند، نه انتظار کشیدن</span></div>
+<div class="sk"><code>event-sourcing</code><span>به‌جای ذخیرهٔ وضعیت، همهٔ اتفاق‌ها را ثبت کن</span></div>
+<div class="sk"><code>cqrs</code><span>جداسازی خواندن از نوشتن</span></div>
+<div class="sk"><code>saga-pattern</code><span>تراکنش‌های چند-سرویسی که وسطشان خراب نشوند</span></div>
+<div class="sk"><code>transactional-outbox</code><span>پیام‌ها را مطمئن تحویل بده، حتی اگر پایگاه لحظه‌ای قطع شد</span></div>
+<div class="sk"><code>message-queues</code><span>صف کارها — هر کس نوبتش برسد</span></div>
+<div class="sk"><code>idempotency</code><span>اگر دکمه دو بار خورد، فقط یک بار انجام شود!</span></div>
+<div class="sk"><code>rate-limiting</code><span>جلوی ازدحام و سوءاستفاده را بگیر</span></div>
+<div class="sk"><code>resilience-patterns</code><span>برنامه‌ای که با قطعی‌ها دوست است: دوباره تلاش کن، فیوز بگذار</span></div>
+<div class="sk"><code>feature-flags</code><span>سوییچ روشن/خاموش برای قابلیت‌های جدید</span></div>
+<div class="sk"><code>multi-tenancy</code><span>یک برنامه، چند مشتری جدا از هم</span></div>
+<div class="sk"><code>monorepo-tooling</code><span>همهٔ پروژه‌ها در یک مخزن، منظم</span></div>
+<div class="sk"><code>graphql-patterns</code><span>روش درست کار با GraphQL</span></div>
+<div class="sk"><code>state-machines</code><span>وضعیت‌ها را مثل نقشهٔ بازی مدیریت کن</span></div>
+<div class="sk"><code>websockets</code><span>ارتباط زنده دوطرفه — چت و اعلان لحظه‌ای</span></div>
+<div class="sk"><code>architecture-diagrams</code><span>نقشهٔ معماری بکش که همه بفهمند</span></div>
+<div class="sk"><code>serverless-architecture</code><span>بدون نگهداری سرور — فقط کدت</span></div>
+
+<!-- ================= Workflow note above ================= -->
+<footer>
+  <p><b>منابع:</b> همهٔ اسکیل‌ها از <code>opencodeskills.dev</code> (مجانی، مجوز MIT — ۴۹۶ اسکیل) و <code>github.com/anthropics/skills</code> (رسمی — ۱۲ اسکیل) — آمادهٔ ۲۱ دسامبر ۲۰۲۶.</p>
+  <p><b>یادت باشد:</b> برای نصب هر کدام فقط بگو «<code>اسم اسکیل را نصب کن</code>». برای دیدن جزئیات بیشتر، فایل <code>opencode-skills-fa.md</code> کنار همین فایل است. اسکیل‌ها دستورالعمل‌اند؛ از منابع ناشناس، اول محتوایشان را بخوان.</p>
+  <p>📖 <b>توضیح کامل‌تر (چند پاراگرافی و خیلی ساده):</b> فایل <a href="opencode-skills-detailed.html" style="color:#1d4ed8">opencode-skills-detailed.html</a> — 🎉 تکمیل شد: هر ۵۰۱ اسکیل توضیح کامل دارند (پوشش ۱۰۰٪)!</p>
+</footer>
+
+</div>
+</body>
+</html>
