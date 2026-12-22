@@ -1,7 +1,12 @@
 # 🧰 راهنمای کامل اسکیل‌های رایگان OpenCode — نسخهٔ فارسی
 ### The Complete Free OpenCode Skills Guide — Persian Edition (فارسی)
 
+> ▶ **[مشاهدهٔ آنلاین (پیشنهادی)](https://rezaiarash1-commits.github.io/opencode-skills-fa/)**
+> ▶ [دانشنامهٔ تفصیلی مستقیم](https://rezaiarash1-commits.github.io/opencode-skills-fa/opencode-skills-detailed.html) • [اینفوگرافیک مستقیم](https://rezaiarash1-commits.github.io/opencode-skills-fa/opencode-skills-infographic.html)
+
 <div dir="rtl">
+
+> ⚠️ نکته: فایل‌های HTML داخل گیت‌هاب به‌شکل «کد» نمایش داده می‌شوند — این طبیعی است! برای دیدنِ نسخهٔ رندرشده و قشنگ، از لینک‌های **مشاهدهٔ آنلاین** بالای صفحه استفاده کنید.
 
 **۵۰۱ اسکیل رایگان** برای [OpenCode](https://opencode.ai) با توضیح فارسیِ ساده — اینفوگرافیک یک‌خطی + دانشنامهٔ تفصیلیِ چندپاراگرافی با **فیلتر دسته‌بندی و جستجوی زنده**.
 
