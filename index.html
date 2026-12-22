@@ -3,54 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>راهنمای فارسی ۵۰۱ اسکیل رایگان OpenCode</title>
+<title>راهنمای فارسی ۵۰۱ اسکیل رایگان OpenCode — دانشنامهٔ تفصیلی</title>
+<meta name="description" content="۵۰۱ اسکیل رایگان OpenCode با توضیح فارسیِ ساده، فیلتر دسته‌بندی و جستجوی زنده — برای تولیدکننده‌های محتوا، مارکترها، طراحان سایت و مهندسان AI.">
+<link rel="preload" href="fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
   @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
   @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+  :root {
+    --bg: #0f172e; --bg2: #1e1b4b; --ink: #eef2ff; --ink-soft: #c3cbe8;
+    --accent: #fbbf24; --accent-ink: #231a02; --link: #93c5fd;
+    --line: rgba(255,255,255,.16); --card: rgba(255,255,255,.06);
+    --space: clamp(1rem, 3vw, 1.75rem);
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(160deg, #0f172e, #1e1b4b 60%, #3b0764); color: #e8ecf8; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 14px; line-height: 2; }
-  .box { max-width: 720px; width: 100%; text-align: center; }
-  .badge { display: inline-block; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 4px 18px; font-size: 13px; margin-bottom: 18px; }
-  h1 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
-  .sub { opacity: .85; font-size: 15px; margin-bottom: 30px; }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 26px; }
-  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 22px; } }
-  a.card { display: block; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 26px 18px; text-decoration: none; color: #fff; transition: transform .15s, background .15s; }
-  a.card:hover { transform: translateY(-4px); background: rgba(255,255,255,.13); }
-  a.card .ico { font-size: 40px; }
-  a.card h2 { font-size: 18px; font-weight: 800; margin: 8px 0 4px; }
-  a.card p { font-size: 13.5px; opacity: .8; }
-  a.card.hot { border-color: #fbbf24; background: rgba(251,191,36,.1); }
-  .gh { font-size: 13.5px; opacity: .75; }
-  .gh a { color: #93c5fd; }
-  .stats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; font-size: 13px; }
-  .stats span { background: rgba(255,255,255,.08); border-radius: 999px; padding: 3px 14px; }
+  body {
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+    background: radial-gradient(1100px 500px at 85% -10%, #312e81 0%, transparent 60%),
+                radial-gradient(900px 500px at 0% 110%, #4c1d95 0%, transparent 55%), var(--bg);
+    color: var(--ink); line-height: 2; min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin-inline: auto; padding: var(--space); }
+  .skip { position: absolute; inset-inline-start: -999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 8px 18px; border-radius: 10px; font-weight: 700; z-index: 10; }
+  .skip:focus { inset-inline-start: 8px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .hero { text-align: center; padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(1.5rem, 4vw, 2.5rem); }
+  .hero .badge { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 4px 18px; font-size: 13px; color: var(--ink-soft); margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(1.6rem, 4.5vw + .6rem, 2.9rem); font-weight: 800; line-height: 1.35; text-wrap: balance; max-width: 24ch; margin-inline: auto; }
+  .hero .sub { color: var(--ink-soft); font-size: clamp(.95rem, 2vw, 1.1rem); max-width: 52ch; margin: 10px auto 24px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 10px 30px; border-radius: 14px;
+    font-family: inherit; font-size: 1.05rem; font-weight: 800; text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 30px rgba(251,191,36,.25); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-ghost { color: var(--link); border: 1px solid var(--line); font-weight: 700; }
+  .btn-ghost:hover { border-color: var(--link); }
+  .note { font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
+
+  .proof { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 6px 0 10px; }
+  .proof span { border: 1px solid var(--line); border-radius: 999px; padding: 3px 16px; font-size: 13px; color: var(--ink-soft); }
+  .proof b { color: var(--ink); }
+
+  section { padding: clamp(1.5rem, 4vw, 2.5rem) 0; }
+  h2 { font-size: clamp(1.15rem, 2.5vw, 1.45rem); font-weight: 800; margin-bottom: 14px; }
+  .steps { display: grid; gap: 12px; }
+  @media (min-width: 680px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .step .n { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; margin-bottom: 6px; }
+  .step h3 { font-size: 1rem; margin-bottom: 2px; }
+  .step p { font-size: 13.5px; color: var(--ink-soft); }
+
+  .ways { display: grid; gap: 14px; }
+  @media (min-width: 680px) { .ways { grid-template-columns: 1.25fr 1fr; } }
+  a.way { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; text-decoration: none; color: var(--ink); transition: transform .15s, border-color .15s; }
+  a.way:hover { transform: translateY(-3px); border-color: var(--accent); }
+  a.way.primary { border-color: var(--accent); background: rgba(251,191,36,.09); }
+  a.way .ico { font-size: 34px; }
+  a.way h3 { font-size: 1.1rem; font-weight: 800; margin: 6px 0 4px; }
+  a.way p { font-size: 13.5px; color: var(--ink-soft); }
+  a.way .go { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 800; font-size: 14px; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  details p { color: var(--ink-soft); font-size: 14px; padding-bottom: 6px; }
+  details a { color: var(--link); }
+
+  .final { text-align: center; padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+  .final p { color: var(--ink-soft); margin-bottom: 18px; }
+  footer { border-top: 1px solid var(--line); padding: 18px 0 26px; text-align: center; font-size: 13px; color: var(--ink-soft); }
+  footer a { color: var(--link); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="box">
-  <div class="badge">✦ متن‌باز • فارسی • رایگان (MIT)</div>
-  <h1>🧰 راهنمای کامل اسکیل‌های رایگان OpenCode</h1>
-  <div class="sub">۵۰۱ اسکیل، با توضیح فارسیِ ساده — برای تولیدکنندهٔ محتوا، دیجیتال مارکتر، طراح سایت و مهندس AI</div>
-  <div class="stats">
-    <span>📚 ۵۰۴ مقالهٔ تفصیلی</span>
-    <span>🏷️ ۱۹ دسته + جستجو</span>
-    <span>📱 موبایل‌پسند</span>
+<div class="wrap">
+<a class="skip" href="#main">پرش به محتوای اصلی</a>
+
+<header class="hero">
+  <p class="badge">✦ متن‌باز • فارسی • لایسنس MIT</p>
+  <h1>هزاران ساعت تجربهٔ AI، در یک دانشنامهٔ فارسی برای OpenCode</h1>
+  <p class="sub">۵۰۱ اسکیلِ رایگان با توضیح فارسیِ ساده: هر کدام چه‌کار می‌کند، دقیقاً کجا به کار تو می‌آید و چطور نصب می‌شود — برای محتوا، مارکتینگ، طراحی سایت و مهندسی AI.</p>
+  <a class="btn btn-primary" href="opencode-skills-detailed.html">شروع دانشنامهٔ تفصیلی</a>
+  <p class="note">بدون ثبت‌نام • بدون دانلود • حتی روی موبایل</p>
+</header>
+
+<div class="proof" role="list" aria-label="آمار مجموعه">
+  <span role="listitem"><b>۵۰۱</b> اسکیلِ یکتا</span>
+  <span role="listitem"><b>۵۰۴</b> مقالهٔ توضیحی</span>
+  <span role="listitem"><b>۱۹</b> دستهٔ موضوعی</span>
+  <span role="listitem"><b>۱۰۰٪</b> رایگان (MIT)</span>
+</div>
+
+<main id="main">
+<section aria-labelledby="how-title">
+  <h2 id="how-title">چطور استفاده کنم؟ سه قدم</h2>
+  <div class="steps">
+    <div class="step"><span class="n" aria-hidden="true">۱</span><h3>پیدا کن</h3><p>دانشنامه را باز کن، دستهٔ کارت را فیلتر کن یا جستجو کن.</p></div>
+    <div class="step"><span class="n" aria-hidden="true">۲</span><h3>انتخاب کن</h3><p>۱۵ تا ۳۰ اسکیلِ مرتبط با کارت کافی است — نه بیشتر.</p></div>
+    <div class="step"><span class="n" aria-hidden="true">۳</span><h3>نصب کن</h3><p>پوشهٔ اسکیل را در مسیر skills بگذار؛ OpenCode خودش پیدایش می‌کند.</p></div>
   </div>
-  <div class="cards">
-    <a class="card hot" href="opencode-skills-detailed.html">
-      <div class="ico">📖</div>
-      <h2>دانشنامهٔ تفصیلی</h2>
-      <p>هر اسکیل با توضیح چندپاراگرافی، فیلتر دسته‌بندی و جستجوی زنده</p>
+</section>
+
+<section aria-labelledby="ways-title">
+  <h2 id="ways-title">دو راه برای خواندن</h2>
+  <div class="ways">
+    <a class="way primary" href="opencode-skills-detailed.html">
+      <div class="ico" aria-hidden="true">📖</div>
+      <h3>دانشنامهٔ تفصیلی</h3>
+      <p>هر اسکیل با توضیح چندپاراگرافیِ ساده، «دقیقاً کجا به کار می‌آید» و امتیاز کاربرد — با فیلتر ۱۹ دسته و جستجوی زنده.</p>
+      <span class="go">شروع دانشنامهٔ تفصیلی ←</span>
     </a>
-    <a class="card" href="opencode-skills-infographic.html">
-      <div class="ico">🗂️</div>
-      <h2>اینفوگرافیک یک‌خطی</h2>
-      <p>نمای کلی همهٔ اسکیل‌ها، دسته‌بندی‌شده در ۱۸ بخش</p>
+    <a class="way" href="opencode-skills-infographic.html">
+      <div class="ico" aria-hidden="true">🗂️</div>
+      <h3>اینفوگرافیک یک‌خطی</h3>
+      <p>نمای سریعِ همهٔ اسکیل‌ها در یک خط، دسته‌بندی‌شده در ۱۸ بخش.</p>
+      <span class="go">دیدنِ اینفوگرافیک ←</span>
     </a>
   </div>
-  <div class="gh">⭐ اگر به‌دردت خورد، در گیت‌هاب Star بده: <a href="https://github.com/rezaiarash1-commits/opencode-skills-fa">github.com/rezaiarash1-commits/opencode-skills-fa</a></div>
+</section>
+
+<section aria-labelledby="faq-title">
+  <h2 id="faq-title">سؤال‌های پرتکرار</h2>
+  <details>
+    <summary>آیا واقعاً همه‌چیز رایگان است؟</summary>
+    <p>بله. اسکیل‌ها از opencodeskills.dev (مجوز MIT) و مخزن رسمی Anthropic (Apache 2.0) هستند و همین راهنما هم MIT است.</p>
+  </details>
+  <details>
+    <summary>با Claude Code هم کار می‌کند؟</summary>
+    <p>بله. OpenCode مسیرهای .claude/skills و .agents/skills را هم خودکار می‌خواند، پس این اسکیل‌ها در ابزارهای دیگرِ سازگار هم کار می‌کنند.</p>
+  </details>
+  <details>
+    <summary>نصبش چقدر طول می‌کشد؟</summary>
+    <p>کپیِ یک پوشه! آن را در <code>.opencode/skills/</code> بگذار — OpenCode بلافاصله پیدایش می‌کند. راهنمای کامل نصب داخل دانشنامه هست.</p>
+  </details>
+  <details>
+    <summary>روی موبایل هم خوب دیده می‌شود؟</summary>
+    <p>بله — این سایت موبایل‌پسند است؛ ولی خودِ اسکیل‌ها داخل OpenCode روی کامپیوتر استفاده می‌شوند.</p>
+  </details>
+</section>
+
+<section class="final" aria-labelledby="final-title">
+  <h2 id="final-title">آماده‌ای؟ از دانشنامه شروع کن</h2>
+  <p>فیلتر کن، اسکیل‌های کارت را پیدا کن، و همان امروز نصبشان کن.</p>
+  <a class="btn btn-primary" href="opencode-skills-detailed.html">شروع دانشنامهٔ تفصیلی</a>
+</section>
+</main>
+
+<footer>
+  ساخته‌شده با OpenCode • اسکیل‌ها: <a href="https://opencodeskills.dev">opencodeskills.dev</a> (MIT) + <a href="https://github.com/anthropics/skills">anthropics/skills</a> (Apache 2.0) • مخزن: <a href="https://github.com/rezaiarash1-commits/opencode-skills-fa">GitHub</a>
+</footer>
 </div>
 </body>
 </html>
